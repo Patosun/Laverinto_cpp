@@ -28,7 +28,7 @@ void resolverLaberinto(char maze[SIZE][SIZE + 1]) {
 
     
     if (inicio.r == -1 || fin.r == -1) {
-        cout << "ERROR: El laberinto debe tener un Inicio (I) y un Tesoro (T)." << endl;
+        cout << "ERROR: El laberinto debe tener un Inicio I y un Tesoro T" << endl;
         return;
     }
 
@@ -70,17 +70,15 @@ void resolverLaberinto(char maze[SIZE][SIZE + 1]) {
             p = padre[p.r][p.c];
         }
 
-        cout << "¡SOLUCION ENCONTRADA!" << endl;
+        cout << "SOLUCION ENCONTRADA" << endl;
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) cout << maze[i][j] << " ";
             cout << endl;
         }
     } else {
         
-        cout << "------------------------------------------" << endl;
-        cout << "RESULTADO: No existe un camino posible." << endl;
-        cout << "El tesoro (T) es inaccesible desde el inicio (I)." << endl;
-        cout << "------------------------------------------" << endl;
+
+        cout << "El tesoro T es inaccesible, No existe un camino posible" << endl;
     }
 }
 
