@@ -15,7 +15,7 @@ int dc[] = {0, 0, -1, 1};
 void resolverLaberinto(char maze[SIZE][SIZE + 1]) {
     Point inicio = {-1, -1}, fin = {-1, -1};
     bool visitado[SIZE][SIZE] = {false};
-    Point padre[SIZE][SIZE];
+    Point miga[SIZE][SIZE];
     Point cola[SIZE * SIZE];
     
     
@@ -55,7 +55,7 @@ void resolverLaberinto(char maze[SIZE][SIZE + 1]) {
                 maze[nr][nc] != 'X' && !visitado[nr][nc]) {
                 
                 visitado[nr][nc] = true;
-                padre[nr][nc] = actual;
+                miga[nr][nc] = actual;
                 cola[final++] = {nr, nc};
             }
         }
@@ -64,10 +64,10 @@ void resolverLaberinto(char maze[SIZE][SIZE + 1]) {
     
     if (encontrado) {
         
-        Point p = padre[fin.r][fin.c];
+        Point p = miga[fin.r][fin.c];
         while (!(p.r == inicio.r && p.c == inicio.c)) {
             maze[p.r][p.c] = '.'; 
-            p = padre[p.r][p.c];
+            p = miga[p.r][p.c];
         }
 
         cout << "SOLUCION ENCONTRADA" << endl;
@@ -94,7 +94,7 @@ int main() {
         "OOOOOOOOOOOOOOOO",
         "OOOOOOOXXXOOOOOO",
         "OOOOOOOXTXOOOOOO", 
-        "OOOOOOOXOXOOOOOO",
+        "OOOOOOOXOOOOOOO",
         "OOOOOOOOOOOOOOOO",
         "OOOOOOOOOOOOOOOO",
         "OOOOOOOOOOOOOOOO",
